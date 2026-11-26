@@ -304,10 +304,10 @@ export const LiveParentingStudioModal = ({
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/80 backdrop-blur-md">
-      <div className="flex min-h-full items-start justify-center p-2 sm:p-4">
-      <div className="relative w-full max-w-6xl bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col" style={{minHeight: '85vh'}}>
+      <div className="flex min-h-full items-start sm:items-center justify-center p-0 sm:p-4">
+      <div className="relative w-full max-w-6xl bg-slate-900 border-0 sm:border border-slate-800 rounded-none sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col min-h-[100dvh] sm:min-h-[85vh]">
         {/* Top Header / Control Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-slate-900/90 border-b border-slate-800 z-30">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 py-3 sm:py-4 bg-slate-900/90 border-b border-slate-800 z-30 safe-top">
           <div className="flex items-center space-x-3">
             <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-md shadow-emerald-500/20 text-white">
               <Sparkles className="w-5 h-5" />

@@ -7,12 +7,15 @@ import {
   BarChart, 
   Wrench, 
   Home,
-  LogOut
+  LogOut,
+  Menu,
+  X
 } from 'lucide-react';
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navigation = [
     { name: 'Overview', href: '/admin', icon: Home },
@@ -97,9 +100,69 @@ const AdminDashboard = () => {
   }
 
   return (
-    <div className="flex h-screen bg-gray-100">
-      {/* Sidebar */}
-      <div className="w-64 bg-white shadow-md flex flex-col">
+    <div className="flex h-screen bg-gray-100 overflow-hidden">
+      {/* Mobile Drawer Overlay */}
+      {mobileMenuOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="relative w-64 max-w-[80vw] bg-white shadow-xl flex flex-col z-10 safe-top safe-bottom">
+            <div className="p-4 border-b flex items-center justify-between">
+              <h2 className="text-lg font-bold text-gray-800">Aaghosh Admin</h2>
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"
+                aria-label="Close admin menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto py-4">
+              <nav className="space-y-1 px-2">
+                {navigation.map((item) => {
+                  const isActive = location.pathname === item.href;
+                  return (
+                    <button
+                      key={item.name}
+                      onClick={() => {
+                        navigate(item.href);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`w-full group flex items-center px-3 py-2.5 text-sm font-medium rounded-lg ${
+                        isActive
+                          ? 'bg-[#1a365d] text-white'
+                          : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                      }`}
+                    >
+                      <item.icon
+                        className={`mr-3 flex-shrink-0 h-5 w-5 ${
+                          isActive ? 'text-white' : 'text-gray-400 group-hover:text-gray-500'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      {item.name}
+                    </button>
+                  );
+                })}
+              </nav>
+            </div>
+            <div className="p-4 border-t">
+              <button
+                onClick={handleLogout}
+                className="w-full group flex items-center px-3 py-2.5 text-sm font-medium text-gray-600 rounded-lg hover:bg-gray-50 hover:text-gray-900"
+              >
+                <LogOut className="mr-3 h-5 w-5 text-gray-400" />
+                Exit Admin
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <div className="hidden md:flex w-64 bg-white shadow-md flex-col shrink-0">
         <div className="p-4 border-b">
           <h2 className="text-xl font-bold text-gray-800">Aaghosh Admin</h2>
         </div>
@@ -141,15 +204,24 @@ const AdminDashboard = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-auto">
-        <header className="bg-white shadow">
-          <div className="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center">
-            <h1 className="text-2xl font-semibold text-gray-900">
-              {navigation.find(item => item.href === location.pathname)?.name || 'Admin'}
-            </h1>
+      <div className="flex-1 overflow-auto min-w-0">
+        <header className="bg-white shadow sticky top-0 z-30">
+          <div className="max-w-7xl mx-auto py-3.5 sm:py-4 px-4 sm:px-6 lg:px-8 flex justify-between items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <button
+                onClick={() => setMobileMenuOpen(true)}
+                className="md:hidden p-2 -ml-2 rounded-lg text-gray-600 hover:bg-gray-100"
+                aria-label="Open admin menu"
+              >
+                <Menu className="w-5 h-5" />
+              </button>
+              <h1 className="text-lg sm:text-2xl font-semibold text-gray-900 truncate">
+                {navigation.find(item => item.href === location.pathname)?.name || 'Admin'}
+              </h1>
+            </div>
           </div>
         </header>
-        <main className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <main className="max-w-7xl mx-auto py-4 px-3 sm:py-6 sm:px-6 lg:px-8">
           <Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/technical" element={<TechnicalAdmin />} />

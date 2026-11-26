@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-[#FFFDE7] text-slate-800 antialiased min-h-screen selection:bg-brand-100 selection:text-brand-900;
     -webkit-tap-highlight-color: transparent;
-    overscroll-behavior-y: none;
   }
 
   /* Safe-area insets for notched / punched-hole devices */

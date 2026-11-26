@@ -9,7 +9,7 @@ export const ParentPracticePage = () => {
   const isUrdu = language === 'ur';
 
   return (
-    <div className="py-4 sm:py-6 max-w-6xl mx-auto px-4 sm:px-6">
+    <div className="py-2 sm:py-6 max-w-6xl mx-auto">
       {/* Crisp, minimal page header */}
       <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-stone-200/60 pb-4">
         <div>

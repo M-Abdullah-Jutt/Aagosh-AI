@@ -14,20 +14,21 @@ export const BehaviorEventForm = ({ eventData, onChange, onRemove, showRemove = 
   };
 
   return (
-    <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-5 space-y-4 relative">
-      {showRemove && onRemove && (
-        <button
-          type="button"
-          onClick={onRemove}
-          className="absolute top-4 right-4 text-xs font-semibold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1 rounded-lg transition"
-        >
-          {t('eventForm.removeEvent')}
-        </button>
-      )}
-
-      <h4 className="text-sm font-bold text-slate-800 pr-24">
-        {t('eventForm.title')}
-      </h4>
+    <div className="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-4">
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-sm font-bold text-slate-800">
+          {t('eventForm.title')}
+        </h4>
+        {showRemove && onRemove && (
+          <button
+            type="button"
+            onClick={onRemove}
+            className="text-xs font-semibold text-red-600 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-2.5 py-1.5 rounded-lg transition shrink-0"
+          >
+            {t('eventForm.removeEvent')}
+          </button>
+        )}
+      </div>
 
       {/* Row 1: Emotion & Intensity */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -52,21 +53,24 @@ export const BehaviorEventForm = ({ eventData, onChange, onRemove, showRemove = 
           <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
             {t('eventForm.intensityQuestion')} <span className="text-red-500">*</span>
           </label>
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             {[1, 2, 3, 4, 5].map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 onClick={() => handleFieldChange('intensity', lvl)}
-                className={`flex-1 py-2 rounded-xl text-xs font-bold transition border ${
-                  Number(eventData.intensity) === lvl
-                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
-                }`}
+                className={`flex-1 min-h-[42px] py-2 rounded-xl text-xs font-bold transition border ${Number(eventData.intensity) === lvl
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
               >
-                {lvl} {lvl === 1 ? t('eventForm.mild') : lvl === 5 ? t('eventForm.strong') : ''}
+                {lvl}
               </button>
             ))}
+          </div>
+          <div className="flex justify-between text-[10px] font-medium text-slate-400 mt-1 px-1">
+            <span>{t('eventForm.mild')}</span>
+            <span>{t('eventForm.strong')}</span>
           </div>
         </div>
       </div>

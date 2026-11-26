@@ -46,7 +46,7 @@ export const LiveParentingCard = () => {
   const currentChild = children.find((c) => String(c.id) === String(selectedChildId)) || null;
 
   return (
-    <div className="relative bg-white border border-emerald-200/80 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+    <div className="relative bg-white border border-emerald-200/80 rounded-3xl p-4 sm:p-8 shadow-sm hover:shadow-md transition-shadow overflow-hidden">
       {/* Decorative ambient gradient backdrop */}
       <div className="absolute right-0 top-0 w-96 h-96 bg-gradient-to-bl from-emerald-100/50 via-teal-50/40 to-transparent rounded-full blur-3xl pointer-events-none -mr-20 -mt-20" />
       <div className="absolute left-0 bottom-0 w-64 h-64 bg-amber-50/30 rounded-full blur-2xl pointer-events-none -ml-10 -mb-10" />
@@ -79,7 +79,7 @@ export const LiveParentingCard = () => {
             <select
               value={selectedChildId}
               onChange={(e) => setSelectedChildId(e.target.value)}
-              className="bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition cursor-pointer min-w-[180px]"
+              className="w-full sm:w-auto sm:min-w-[180px] bg-white border border-slate-200 text-slate-800 text-xs font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition cursor-pointer"
             >
               <option value="">General (No child selected)</option>
               {children.map((c) => (

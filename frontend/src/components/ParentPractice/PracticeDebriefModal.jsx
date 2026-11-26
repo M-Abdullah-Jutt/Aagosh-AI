@@ -83,14 +83,13 @@ export const PracticeDebriefModal = ({
   return (
     <div
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/80 backdrop-blur-sm animate-fade-in ${
-        isUrdu ? 'font-urdu' : ''
-      }`}
+      className={`fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-5 bg-slate-950/80 backdrop-blur-sm animate-fade-in ${isUrdu ? 'font-urdu' : ''
+        }`}
     >
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden border border-stone-200">
-        
+      <div className="bg-white rounded-none sm:rounded-3xl shadow-2xl w-full max-w-3xl h-[100dvh] sm:h-auto sm:max-h-[92vh] flex flex-col overflow-hidden border-0 sm:border border-stone-200">
+
         {/* Header */}
-        <div className="bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 text-white p-5 sm:p-6 flex items-center justify-between border-b border-stone-800 shrink-0">
+        <div className="bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 text-white p-4 sm:p-6 flex items-center justify-between gap-2 border-b border-stone-800 shrink-0 safe-top">
           <div className="flex items-center space-x-3.5">
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-500 flex items-center justify-center text-white shadow-md">
               <Award className="w-6 h-6" />
@@ -120,7 +119,7 @@ export const PracticeDebriefModal = ({
 
         {/* Scrollable Report Content */}
         <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 bg-stone-50/50">
-          
+
           {/* Top Score & Summary Banner */}
           <div className="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="space-y-1.5 max-w-lg">
@@ -280,11 +279,10 @@ export const PracticeDebriefModal = ({
                   type="button"
                   disabled={feedbackSubmitting}
                   onClick={() => handleFeedback(true)}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm ${
-                    feedbackVote === true
-                      ? 'bg-emerald-600 text-white border-emerald-600'
-                      : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
-                  }`}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm ${feedbackVote === true
+                    ? 'bg-emerald-600 text-white border-emerald-600'
+                    : 'bg-white hover:bg-emerald-50 text-emerald-700 border-emerald-200'
+                    }`}
                 >
                   <ThumbsUp className="w-3.5 h-3.5" />
                   <span>{isUrdu ? 'جی ہاں، مفید تھی' : 'Yes, Helpful'}</span>
@@ -297,11 +295,10 @@ export const PracticeDebriefModal = ({
                     handleFeedback(false);
                     setShowCommentBox(true);
                   }}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm ${
-                    feedbackVote === false
-                      ? 'bg-rose-600 text-white border-rose-600'
-                      : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
-                  }`}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition shadow-sm ${feedbackVote === false
+                    ? 'bg-rose-600 text-white border-rose-600'
+                    : 'bg-white hover:bg-rose-50 text-rose-700 border-rose-200'
+                    }`}
                 >
                   <ThumbsDown className="w-3.5 h-3.5" />
                   <span>{isUrdu ? 'نہیں، مزید بہتری چاہیے' : 'Not Helpful'}</span>

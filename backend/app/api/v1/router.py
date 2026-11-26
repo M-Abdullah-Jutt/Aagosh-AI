@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from app.api.v1.endpoints import health, auth, children, check_ins, analytics, knowledge, context, coach, live_parenting, parent_practice, feedback, admin
+from app.api.v1.endpoints import health, auth, children, check_ins, analytics, knowledge, context, coach, live_parenting, parent_practice, feedback, admin, queries
 
 api_v1_router = APIRouter()
 
@@ -51,6 +51,12 @@ api_v1_router.include_router(
     admin.router,
     prefix="/admin",
     tags=["Admin Dashboard API"]
+)
+
+api_v1_router.include_router(
+    queries.router,
+    prefix="/queries",
+    tags=["User Queries"]
 )
 
 

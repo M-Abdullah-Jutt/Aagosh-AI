@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Heart, User, LogOut, LayoutDashboard, LogIn, UserPlus, BookOpen, Home, Menu, X, Gamepad2 } from 'lucide-react';
+import { Heart, User, LogOut, LayoutDashboard, LogIn, UserPlus, BookOpen, Home, Menu, X, Gamepad2, Info } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../i18n/LanguageContext';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -18,19 +18,19 @@ export const Navbar = () => {
     }`;
 
   return (
-    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200/60 shadow-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200/60 shadow-sm safe-top">
+      <div className="max-w-6xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14 sm:h-16 gap-2">
           {/* Logo & Branding */}
-          <NavLink to="/" className="flex items-center space-x-2.5 group" onClick={() => setIsOpen(false)}>
-            <div className="w-9 h-9 rounded-xl bg-orange-100 flex items-center justify-center text-orange-700 group-hover:bg-orange-200 transition-colors">
-              <Heart className="w-5 h-5 fill-orange-500/20 text-orange-600" />
+          <NavLink to="/" className="flex items-center space-x-2 sm:space-x-2.5 group min-w-0" onClick={() => setIsOpen(false)}>
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orange-100 flex items-center justify-center text-orange-700 group-hover:bg-orange-200 transition-colors shrink-0">
+              <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-orange-500/20 text-orange-600" />
             </div>
-            <div>
-              <span className="font-semibold text-lg text-slate-900 tracking-tight block leading-none">
+            <div className="min-w-0">
+              <span className="font-semibold text-base sm:text-lg text-slate-900 tracking-tight block leading-none truncate">
                 {t('app.name')}
               </span>
-              <span className="text-[10px] text-stone-500 font-medium tracking-wider uppercase">
+              <span className="text-[10px] text-stone-500 font-medium tracking-wider uppercase block truncate max-w-[130px] sm:max-w-none">
                 {t('nav.subtitle')}
               </span>
             </div>
@@ -68,6 +68,11 @@ export const Navbar = () => {
               <span className="hidden md:inline">{t('nav.knowledgeBase')}</span>
             </NavLink>
             )}
+
+            <NavLink to="/about" className={navLinkClass()}>
+              <Info className="w-4 h-4 text-emerald-600" />
+              <span className="hidden md:inline">About</span>
+            </NavLink>
 
             {/* Language Selector */}
             <div className="flex items-center space-x-2 pl-2 border-l border-stone-200">
@@ -176,6 +181,15 @@ export const Navbar = () => {
             <span>{t('nav.knowledgeBase')}</span>
           </NavLink>
           )}
+
+          <NavLink
+            to="/about"
+            onClick={() => setIsOpen(false)}
+            className={navLinkClass()}
+          >
+            <Info className="w-4 h-4 text-emerald-600" />
+            <span>About &amp; Download App</span>
+          </NavLink>
 
           <div className="pt-2 border-t border-stone-200">
             {isAuthenticated ? (

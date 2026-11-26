@@ -8,6 +8,7 @@ from app.models.check_in import DailyCheckIn
 from app.models.coach import CoachConversation
 
 from app.models.feedback import GuidanceFeedback
+from app.models.query import UserQuery
 
 router = APIRouter()
 
@@ -58,6 +59,20 @@ def get_admin_stats(db: Session = Depends(deps.get_db)):
     # Get latest users
     latest_users_query = db.query(User).order_by(User.created_at.desc()).limit(5).all()
     latest_users = [{"id": u.id, "email": u.email, "role": "Parent"} for u in latest_users_query]
+
+    # User queries submitted from the About page
+    total_queries = db.query(func.count(UserQuery.id)).scalar() or 0
+    user_queries_rows = db.query(UserQuery).order_by(UserQuery.created_at.desc()).limit(50).all()
+    user_queries = [
+        {
+            "id": q.id,
+            "name": q.name,
+            "email": q.email,
+            "message": q.message,
+            "created_at": q.created_at.isoformat() if q.created_at else None,
+        }
+        for q in user_queries_rows
+    ]
     
     return {
         "total_users": total_users,
@@ -69,6 +84,8 @@ def get_admin_stats(db: Session = Depends(deps.get_db)):
         "checkin_adoption": checkin_adoption,
         "coach_adoption": coach_adoption,
         "latest_users": latest_users,
+        "total_queries": total_queries,
+        "user_queries": user_queries,
         "feedback_stats": {
             "total_feedback": total_feedback,
             "helpful_feedback": helpful_feedback,

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ShieldAlert, Heart } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
@@ -6,7 +7,7 @@ export const Footer = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-stone-900 text-stone-300 mt-20 border-t border-stone-800">
+    <footer className="bg-stone-900 text-stone-300 mt-8 md:mt-20 pb-16 md:pb-0 border-t border-stone-800">
       {/* Important Disclaimer Notice */}
       <div className="bg-amber-950/40 border-b border-amber-900/30 text-amber-200/90 py-3.5 px-4 text-xs">
         <div className="max-w-6xl mx-auto flex items-start sm:items-center space-x-2.5">
@@ -25,9 +26,14 @@ export const Footer = () => {
             <span>{t('footer.productLine')}</span>
           </div>
 
-          <p className="text-xs text-stone-500">
-            {t('footer.copyright', { year: new Date().getFullYear() })}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+            <Link to="/about" className="text-emerald-400 hover:text-emerald-300 font-semibold transition">
+              About &amp; Download Android App (.apk)
+            </Link>
+            <p className="text-stone-500">
+              {t('footer.copyright', { year: new Date().getFullYear() })}
+            </p>
+          </div>
         </div>
       </div>
     </footer>

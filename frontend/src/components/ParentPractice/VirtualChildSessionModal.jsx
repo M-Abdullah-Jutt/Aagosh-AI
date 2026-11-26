@@ -254,31 +254,31 @@ export const VirtualChildSessionModal = ({
   return (
     <div
       dir={isUrdu ? 'rtl' : 'ltr'}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-sm animate-fade-in ${
         isUrdu ? 'font-urdu' : ''
       }`}
     >
-      <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl h-[92vh] sm:h-[88vh] flex flex-col overflow-hidden border border-stone-200">
+      <div className="bg-white rounded-none sm:rounded-3xl shadow-2xl w-full max-w-4xl h-[100dvh] sm:h-[88vh] flex flex-col overflow-hidden border-0 sm:border border-stone-200">
         
         {/* Header: Scenario details, child status, live timer */}
-        <div className="bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 text-white p-4 sm:p-5 flex items-center justify-between border-b border-stone-800 shrink-0">
-          <div className="flex items-center space-x-3 sm:space-x-4">
-            <div className="relative">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold text-lg shadow-md ring-2 ring-white/20">
+        <div className="bg-gradient-to-r from-stone-900 via-stone-850 to-stone-900 text-white p-3.5 sm:p-5 flex items-center justify-between gap-2 border-b border-stone-800 shrink-0 safe-top">
+          <div className="flex items-center space-x-2.5 sm:space-x-4 min-w-0">
+            <div className="relative shrink-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold text-base sm:text-lg shadow-md ring-2 ring-white/20">
                 {scenario.child_name[0]}
               </div>
-              <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 ring-2 ring-stone-900 flex items-center justify-center">
+              <span className="absolute -bottom-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-emerald-500 ring-2 ring-stone-900 flex items-center justify-center">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
               </span>
             </div>
 
-            <div>
-              <div className="flex items-center space-x-2">
-                <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+            <div className="min-w-0">
+              <div className="flex items-center flex-wrap gap-1.5">
+                <h2 className="text-sm sm:text-lg font-bold text-white tracking-tight truncate">
                   {isUrdu ? (scenario.title_ur || scenario.title) : scenario.title}
                 </h2>
-                <span className="text-[11px] bg-orange-500/20 text-orange-300 border border-orange-500/30 font-semibold px-2 py-0.5 rounded-full">
-                  {scenario.child_name} • {scenario.child_age} yrs
+                <span className="text-[10px] sm:text-[11px] bg-orange-500/20 text-orange-300 border border-orange-500/30 font-semibold px-2 py-0.5 rounded-full shrink-0">
+                  {scenario.child_name} • {scenario.child_age}y
                 </span>
               </div>
               <div className="flex items-center space-x-2 text-xs text-stone-300 mt-0.5">
@@ -295,7 +295,7 @@ export const VirtualChildSessionModal = ({
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 sm:space-x-3">
+          <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0">
             <div className="hidden sm:flex items-center space-x-1.5 bg-stone-800 text-amber-300 text-xs font-mono font-bold px-3 py-1.5 rounded-xl border border-stone-700">
               <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
               <span>{formatTimer(secondsElapsed)}</span>
@@ -311,15 +311,16 @@ export const VirtualChildSessionModal = ({
 
             <button
               onClick={handleFinishSession}
-              className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5"
+              className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-xs sm:text-sm px-2.5 sm:px-3.5 py-2 rounded-xl shadow-md transition flex items-center space-x-1.5 shrink-0"
             >
-              <Award className="w-4 h-4" />
-              <span>{isUrdu ? 'سیشن ختم کریں اور رپورٹ دیکھیں' : 'End & Get AI Debrief'}</span>
+              <Award className="w-4 h-4 shrink-0" />
+              <span className="hidden sm:inline">{isUrdu ? 'سیشن ختم کریں اور رپورٹ دیکھیں' : 'End & Get AI Debrief'}</span>
+              <span className="sm:hidden">{isUrdu ? 'رپورٹ' : 'End'}</span>
             </button>
 
             <button
               onClick={onClose}
-              className="p-2 text-stone-400 hover:text-stone-200 hover:bg-stone-800 rounded-xl transition"
+              className="p-2 text-stone-400 hover:text-stone-200 hover:bg-stone-800 rounded-xl transition shrink-0"
             >
               <X className="w-5 h-5" />
             </button>

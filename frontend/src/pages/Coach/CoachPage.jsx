@@ -546,8 +546,7 @@ export default function CoachPage() {
 
       {/* Main chat container */}
       <div
-        className="flex gap-5 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden"
-        style={{ height: 'clamp(460px, calc(100vh - 16rem), 700px)' }}
+        className="flex gap-5 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden h-[calc(100dvh-13.5rem)] min-h-[420px] md:h-[clamp(460px,calc(100vh-16rem),700px)]"
       >
 
         {/* Conversations sidebar — desktop only */}

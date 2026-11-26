@@ -94,9 +94,9 @@ export const ChildDetailsPage = () => {
   const inactiveGoals = child.goals?.filter((g) => !g.is_active) || [];
 
   return (
-    <div className="min-h-[85vh] bg-slate-50/50 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+    <div className="py-2 sm:py-6">
       <ChildDetailsTour />
-      <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
+      <div className="max-w-4xl mx-auto space-y-5 sm:space-y-8">
         {/* Navigation & Actions Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link

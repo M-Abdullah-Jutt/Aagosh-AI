@@ -140,8 +140,8 @@ export const GoalsPage = () => {
   const inactiveGoals = goals.filter((g) => !g.is_active);
 
   return (
-    <div className="min-h-[85vh] bg-slate-50/50 py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto space-y-8">
+    <div className="py-2 sm:py-6">
+      <div className="max-w-4xl mx-auto space-y-6 sm:space-y-8">
         {/* Navigation & Header */}
         <div className="flex items-center justify-between">
           <Link
